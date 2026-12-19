@@ -1,0 +1,24 @@
+# Secrets
+.streamlit/secrets.toml
+**/secrets.toml
+.env
+
+# Raw and post-level data (contains post text, usernames or Reddit IDs)
+*.jsonl
+*.zst
+raw_reddit_dementia.csv
+cleaned_reddit_text.*
+clean_reddit_dementia.csv
+bertopic_doc_topics*.csv
+lda_doc_topics.csv
+post_claim_validations*.csv
+reddit_embeddings.npy
+
+# Knowledge base text (full text of third-party documents)
+verified_kb_index/
+kb_docs/
+
+# Python and notebooks
+__pycache__/
+.ipynb_checkpoints/
+*.joblib
