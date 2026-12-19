@@ -1,0 +1,77 @@
+Model,Topic,Label,Top_Words,Coherence_Cv,Coherence_NPMI
+Baseline LDA,0,,"grandma, grandpa, help, aunt, getting, house, started, time, uncle, walk",0.4259,0.1291
+Baseline LDA,1,,"day, time, mum, memory, remember, years, times, stage, days, started",0.3675,0.1004
+Baseline LDA,2,,"doctor, appointment, diagnosis, neurologist, cognitive, test, doctors, memory, mri, mild",0.7155,0.2222
+Baseline LDA,3,,"dad, mom, time, day, help, gets, bad, angry, anymore, hard",0.3666,0.1138
+Baseline LDA,4,,"night, sleep, door, room, dog, house, bed, day, morning, hours",0.5309,0.18
+Baseline LDA,5,,"years, mom, life, time, care, year, mother, away, father, husband",0.418,0.1193
+Baseline LDA,6,,"meds, medication, body, mil, hallucinations, lewy, delusions, fil, anxiety, medications",0.5147,0.138
+Baseline LDA,7,,"grandmother, grandfather, passed, family, love, away, loved, hard, happy, great",0.4517,0.1121
+Baseline LDA,8,,"mom, house, asked, home, time, car, went, called, husband, mother",0.3737,0.1328
+Baseline LDA,9,,"cat, cats, nan, photos, birthday, photo, animals, camera, pulling, wishing",0.2605,-0.0005
+Baseline LDA,10,,"caregiving, music, public, wifes, women, que, wine, elses, song, individual",0.354,-0.233
+Baseline LDA,11,,"help, family, years, advice, mother, diagnosed, early, diagnosis, issues, father",0.457,0.1166
+Baseline LDA,12,,"care, home, memory, facility, living, mom, help, time, assisted, needs",0.5105,0.1594
+Baseline LDA,13,,"people, time, help, person, loved, hearing, read, day, life, reading",0.3626,0.0967
+Baseline LDA,14,,"use, activities, ideas, looking, app, suggestions, recommendations, video, games, play",0.582,0.1264
+Baseline LDA,15,,"bathroom, shower, bed, clothes, toilet, clean, use, room, floor, incontinence",0.6775,0.2161
+Baseline LDA,16,,"alzheimers, disease, support, patients, group, people, feedback, early, families, project",0.5557,0.1172
+Baseline LDA,17,,"food, eat, water, drink, eating, drinking, fridge, meals, teeth, coffee",0.6995,0.2282
+Baseline LDA,18,,"family, caregivers, loved, caregiver, ones, share, research, member, experiences, thank",0.5893,0.1284
+Baseline LDA,19,,"hospital, hospice, days, home, weeks, week, bed, dad, mom, pain",0.4682,0.1381
+Baseline LDA,20,,"blood, brain, pressure, high, low, treatment, risk, stroke, drug, drugs",0.6064,0.1785
+Baseline LDA,21,,"white, scan, ocd, matter, atrophy, funeral, pace, numb, mourning, electric",0.2617,-0.206
+Baseline LDA,22,,"money, poa, pay, attorney, bank, account, power, bills, financial, card",0.7757,0.3227
+Baseline LDA,23,,"phone, calls, number, calling, cell, adhd, email, numbers, facebook, contact",0.5677,0.1806
+Baseline LDA,24,,"wish, miss, today, love, hope, journey, peace, disease, grief, eyes",0.5399,0.1323
+Tuned LDA,0,Memory Loss and Cognitive Decline,"memory, remember, normal, time, years, noticed, conversation, started, decline, short",0.4546,0.1297
+Tuned LDA,1,Financial Management and Banking,"money, phone, calls, pay, house, bills, bank, away, account, card",0.6166,0.2312
+Tuned LDA,2,Family Dementia Diagnosis and Progression,"mother, grandmother, diagnosed, years, worse, year, started, grandfather, getting, having",0.4662,0.1251
+Tuned LDA,3,Personal Hygiene and Physical Care,"room, bathroom, bed, shower, surgery, walk, clean, clothes, time, toilet",0.548,0.1707
+Tuned LDA,4,Residential and Assisted Living Care,"care, home, living, memory, facility, place, assisted, nursing, moved, visit",0.6005,0.1958
+Tuned LDA,5,Caregiver Stress and Anxiety,"anxiety, reason, point, stress, time, constant, school, huge, kind, shit",0.3523,0.109
+Tuned LDA,6,Grief and Bereavement,"years, family, life, parents, year, passed, away, died, end, gone",0.47,0.1456
+Tuned LDA,7,Medication and Aggressive Behaviour,"meds, medication, blood, aggressive, hit, taking, high, behavior, medications, taken",0.4679,0.1323
+Tuned LDA,8,Family Relationships and Visits,"mom, sister, brother, moms, today, friend, time, away, asked, visit",0.4257,0.1207
+Tuned LDA,9,Caregiving Responsibilities and Power of Attorney,"mother, father, job, poa, medical, situation, need, care, work, needs",0.4293,0.1271
+Tuned LDA,10,Recreational Activities and Memories,"used, watch, loved, christmas, watching, read, ones, play, little, music",0.4789,0.1156
+Tuned LDA,11,Medical Diagnosis and Assessment,"doctor, diagnosis, doctors, appointment, neurologist, diagnosed, driving, test, issues, signs",0.6144,0.1823
+Tuned LDA,12,Emotional Burden and Sadness,"time, hard, feeling, love, life, feels, sad, person, felt, disease",0.4589,0.1342
+Tuned LDA,13,Family Caregiving and Medicaid,"grandma, care, help, home, house, aunt, dog, grandpa, live, medicaid",0.4108,0.1152
+Tuned LDA,14,Advice and Support Seeking,"advice, help, looking, need, thanks, new, suggestions, appreciated, support, activities",0.5135,0.0962
+Tuned LDA,15,Dementia Progression and Stages,"stage, early, late, stages, look, mid, looks, quite, bit, cat",0.4737,0.1075
+Tuned LDA,16,Dementia Research and Treatment,"alzheimers, disease, brain, patients, cognitive, information, patient, experience, research, treatment",0.5522,0.109
+Tuned LDA,17,"Hospitalisation, Hospice and Sleep","hospital, days, night, sleep, hospice, bed, day, week, weeks, hours",0.5438,0.176
+Tuned LDA,18,Daily Care and Behavioural Challenges,"dad, gets, day, mum, wants, help, angry, thinks, try, bad",0.3838,0.1106
+Tuned LDA,19,Nutrition and Hydration,"food, eat, eating, day, water, dinner, drink, lunch, weight, drinking",0.6619,0.2144
+Tuned LDA,20,Communication and Phone Use,"use, phone, using, answer, questions, ask, set, simple, able, work",0.4523,0.1292
+Tuned LDA,21,Household and Family Situations,"house, husband, wife, called, door, daughter, went, son, mil, car",0.4607,0.1496
+Tuned LDA,22,Personality Changes and Spousal Relationships,"change, hearing, partner, changes, baby, routine, personality, simply, spouse, loss",0.3937,0.0931
+Tuned LDA,23,Mental Health and Abuse Concerns,"health, adult, self, mental, looked, services, poor, contact, abusive, abuse",0.4621,0.1431
+Tuned LDA,24,Caregiver Experiences and Peer Support,"people, thank, caregiver, loved, caregivers, share, experience, post, ones, experiences",0.5936,0.1208
+Tuned BERTopic,0,Caring for Dad / Male Loved One (Daily Struggles),"hes, dad, dementia, home, care, father, help, mom, doesnt, ago",0.3884,0.1009
+Tuned BERTopic,1,Memory Care Facilities & Assisted Living,"care, home, memory, living, mom, facility, assisted, medicaid, help, dementia",0.5342,0.1421
+Tuned BERTopic,2,Caregiver Support & Community Advice,"dementia, caregivers, support, people, research, help, survey, alzheimers, app, family",0.5256,0.1089
+Tuned BERTopic,3,Caring for Mom / Female Loved One (Emotional & Daily Struggles),"mom, life, shes, mother, care, home, love, ive, away, dementia",0.3707,0.0995
+Tuned BERTopic,4,"Hygiene, Bathing & Incontinence Care","shower, toilet, bathroom, clothes, incontinence, clean, shes, help, underwear, mom",0.5815,0.1732
+Tuned BERTopic,5,"Hospitalization, Hospice & End-of-Life Care","shes, hospital, mom, hospice, care, home, dementia, help, bed, week",0.4032,0.1048
+Tuned BERTopic,6,"Medications, Antipsychotics & Symptom Management","seroquel, medication, meds, prescribed, dementia, dose, shes, doctor, pills, medications",0.6105,0.16
+Tuned BERTopic,7,"Memory Loss, Cognition & Symptom Concerns","dementia, remember, brain, ive, symptoms, memory, early, think, words, life",0.4239,0.0985
+Tuned BERTopic,8,Caring for Mom / Memory Decline & Behavioral Changes,"shes, dementia, mom, memory, mother, doesnt, ago, think, remember, early",0.3864,0.0936
+Tuned BERTopic,9,"Nutrition, Appetite & Feeding Challenges (Female LO)","food, eat, eating, shes, drink, mom, meals, doesnt, eats, water",0.5944,0.1831
+Tuned BERTopic,10,"Cognitive Activities, Games & Engagement Ideas","activities, ideas, dementia, games, gift, suggestions, shes, help, puzzles, tv",0.491,0.1178
+Tuned BERTopic,11,"Legal Matters, Power of Attorney & Guardianship","poa, attorney, guardianship, lawyer, legal, mom, care, power, need, financial",0.6601,0.2249
+Tuned BERTopic,12,In-Law & Spouse Caregiving Dynamics,"mil, husband, shes, fil, home, house, care, help, doesnt, wife",0.4422,0.1307
+Tuned BERTopic,13,Pets & Companion Animals in Caregiving,"dog, cat, cats, dogs, mom, shes, home, house, care, food",0.4831,0.1463
+Tuned BERTopic,14,"Phone Calls, Cell Phones & Tech Confusion","phone, calls, cell, use, iphone, app, phones, calling, raz, landline",0.7743,0.2804
+Tuned BERTopic,15,"Wandering Prevention, GPS Trackers & Home Safety","door, tracking, camera, gps, device, tracker, cameras, looking, phone, recommendations",0.6066,0.2005
+Tuned BERTopic,16,Alzheimer's Disease Research & Progression,"alzheimers, brain, dementia, disease, cognitive, study, research, risk, treatment, amyloid",0.6514,0.147
+Tuned BERTopic,17,"Humor, Lighthearted Moments & Coping","laugh, funny, mom, today, humor, ok, good, dad, laughing, didnt",0.4571,0.1112
+Tuned BERTopic,18,"Medical Diagnosis, Neurologist Visits & Testing","neurologist, doctor, diagnosis, dementia, test, appointment, mri, mom, cognitive, shes",0.5905,0.155
+Tuned BERTopic,19,"Nutrition, Appetite & Eating Challenges (Male LO)","eat, food, eating, hes, dad, dementia, meals, doesnt, meal, foods",0.5171,0.1466
+Tuned BERTopic,20,Caring for Grandparents & Multigenerational Family,"grandma, shes, grandmother, dementia, mom, home, family, help, house, care",0.4012,0.1047
+Tuned BERTopic,21,"Sleep Disturbances, Sundowning & Nighttime Care","sleep, night, bed, sleeping, shes, asleep, hours, mom, awake, room",0.6013,0.1934
+Tuned BERTopic,22,"Finances, Banking & Property Management (Male LO)","money, dad, hes, account, bank, house, card, dementia, help, father",0.4248,0.1289
+Tuned BERTopic,23,"Finances, Banking & Card Protection (Female LO)","money, bank, account, shes, card, mom, credit, finances, house, doesnt",0.5569,0.1975
+Tuned BERTopic,24,"Caregiver Burnout, Grief & Emotional Reflection","dementia, people, loved, person, life, family, care, disease, alzheimers, patients",0.4522,0.0829
+Tuned BERTopic,25,Dental Care & Oral Health Challenges,"dentist, teeth, dental, dentures, tooth, oral, mouth, brush, mom, shes",0.6749,0.2445

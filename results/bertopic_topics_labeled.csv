@@ -1,0 +1,27 @@
+Topic,Count,Name,Representation,Caregiver_Theme
+0,7633,0_hes_dad_dementia_home,"['hes', 'dad', 'dementia', 'home', 'care', 'father', 'help', 'mom', 'doesnt', 'ago']",Caring for Dad / Male Loved One (Daily Struggles)
+1,3035,1_care_home_memory_living,"['care', 'home', 'memory', 'living', 'mom', 'facility', 'assisted', 'medicaid', 'help', 'dementia']",Memory Care Facilities & Assisted Living
+2,1797,2_dementia_caregivers_support_people,"['dementia', 'caregivers', 'support', 'people', 'research', 'help', 'survey', 'alzheimers', 'app', 'family']",Caregiver Support & Community Advice
+3,3051,3_mom_life_shes_mother,"['mom', 'life', 'shes', 'mother', 'care', 'home', 'love', 'ive', 'away', 'dementia']",Caring for Mom / Female Loved One (Emotional & Daily Struggles)
+4,1461,4_shower_toilet_bathroom_clothes,"['shower', 'toilet', 'bathroom', 'clothes', 'incontinence', 'clean', 'shes', 'help', 'underwear', 'mom']","Hygiene, Bathing & Incontinence Care"
+5,2554,5_shes_hospital_mom_hospice,"['shes', 'hospital', 'mom', 'hospice', 'care', 'home', 'dementia', 'help', 'bed', 'week']","Hospitalization, Hospice & End-of-Life Care"
+6,1008,6_seroquel_medication_meds_prescribed,"['seroquel', 'medication', 'meds', 'prescribed', 'dementia', 'dose', 'shes', 'doctor', 'pills', 'medications']","Medications, Antipsychotics & Symptom Management"
+7,939,7_dementia_remember_brain_ive,"['dementia', 'remember', 'brain', 'ive', 'symptoms', 'memory', 'early', 'think', 'words', 'life']","Memory Loss, Cognition & Symptom Concerns"
+8,2319,8_shes_dementia_mom_memory,"['shes', 'dementia', 'mom', 'memory', 'mother', 'doesnt', 'ago', 'think', 'remember', 'early']",Caring for Mom / Memory Decline & Behavioral Changes
+9,653,9_food_eat_eating_shes,"['food', 'eat', 'eating', 'shes', 'drink', 'mom', 'meals', 'doesnt', 'eats', 'water']","Nutrition, Appetite & Feeding Challenges (Female LO)"
+10,764,10_activities_ideas_dementia_games,"['activities', 'ideas', 'dementia', 'games', 'gift', 'suggestions', 'shes', 'help', 'puzzles', 'tv']","Cognitive Activities, Games & Engagement Ideas"
+11,639,11_poa_attorney_guardianship_lawyer,"['poa', 'attorney', 'guardianship', 'lawyer', 'legal', 'mom', 'care', 'power', 'need', 'financial']","Legal Matters, Power of Attorney & Guardianship"
+12,1071,12_mil_husband_shes_fil,"['mil', 'husband', 'shes', 'fil', 'home', 'house', 'care', 'help', 'doesnt', 'wife']",In-Law & Spouse Caregiving Dynamics
+13,531,13_dog_cat_cats_dogs,"['dog', 'cat', 'cats', 'dogs', 'mom', 'shes', 'home', 'house', 'care', 'food']",Pets & Companion Animals in Caregiving
+14,431,14_phone_calls_cell_use,"['phone', 'calls', 'cell', 'use', 'iphone', 'app', 'phones', 'calling', 'raz', 'landline']","Phone Calls, Cell Phones & Tech Confusion"
+15,419,15_door_tracking_camera_gps,"['door', 'tracking', 'camera', 'gps', 'device', 'tracker', 'cameras', 'looking', 'phone', 'recommendations']","Wandering Prevention, GPS Trackers & Home Safety"
+16,519,16_alzheimers_brain_dementia_disease,"['alzheimers', 'brain', 'dementia', 'disease', 'cognitive', 'study', 'research', 'risk', 'treatment', 'amyloid']",Alzheimer's Disease Research & Progression
+17,536,17_laugh_funny_mom_today,"['laugh', 'funny', 'mom', 'today', 'humor', 'ok', 'good', 'dad', 'laughing', 'didnt']","Humor, Lighthearted Moments & Coping"
+18,1256,18_neurologist_doctor_diagnosis_dementia,"['neurologist', 'doctor', 'diagnosis', 'dementia', 'test', 'appointment', 'mri', 'mom', 'cognitive', 'shes']","Medical Diagnosis, Neurologist Visits & Testing"
+19,317,19_eat_food_eating_hes,"['eat', 'food', 'eating', 'hes', 'dad', 'dementia', 'meals', 'doesnt', 'meal', 'foods']","Nutrition, Appetite & Eating Challenges (Male LO)"
+20,2745,20_grandma_shes_grandmother_dementia,"['grandma', 'shes', 'grandmother', 'dementia', 'mom', 'home', 'family', 'help', 'house', 'care']",Caring for Grandparents & Multigenerational Family
+21,610,21_sleep_night_bed_sleeping,"['sleep', 'night', 'bed', 'sleeping', 'shes', 'asleep', 'hours', 'mom', 'awake', 'room']","Sleep Disturbances, Sundowning & Nighttime Care"
+22,495,22_money_dad_hes_account,"['money', 'dad', 'hes', 'account', 'bank', 'house', 'card', 'dementia', 'help', 'father']","Finances, Banking & Property Management (Male LO)"
+23,654,23_money_bank_account_shes,"['money', 'bank', 'account', 'shes', 'card', 'mom', 'credit', 'finances', 'house', 'doesnt']","Finances, Banking & Card Protection (Female LO)"
+24,1205,24_dementia_people_loved_person,"['dementia', 'people', 'loved', 'person', 'life', 'family', 'care', 'disease', 'alzheimers', 'patients']","Caregiver Burnout, Grief & Emotional Reflection"
+25,140,25_dentist_teeth_dental_dentures,"['dentist', 'teeth', 'dental', 'dentures', 'tooth', 'oral', 'mouth', 'brush', 'mom', 'shes']",Dental Care & Oral Health Challenges

@@ -1,0 +1,26 @@
+Topic,Label,Count,Top_Words,NPMI
+0,Memory Loss and Cognitive Decline,3268,"memory, remember, normal, time, years, noticed, conversation, started, decline, short",0.1297
+1,Financial Management and Banking,1510,"money, phone, calls, pay, house, bills, bank, away, account, card",0.2312
+2,Family Dementia Diagnosis and Progression,1382,"mother, grandmother, diagnosed, years, worse, year, started, grandfather, getting, having",0.1251
+3,Personal Hygiene and Physical Care,1805,"room, bathroom, bed, shower, surgery, walk, clean, clothes, time, toilet",0.1707
+4,Residential and Assisted Living Care,3706,"care, home, living, memory, facility, place, assisted, nursing, moved, visit",0.1958
+5,Caregiver Stress and Anxiety,396,"anxiety, reason, point, stress, time, constant, school, huge, kind, shit",0.109
+6,Grief and Bereavement,1697,"years, family, life, parents, year, passed, away, died, end, gone",0.1456
+7,Medication and Aggressive Behaviour,480,"meds, medication, blood, aggressive, hit, taking, high, behavior, medications, taken",0.1323
+8,Family Relationships and Visits,990,"mom, sister, brother, moms, today, friend, time, away, asked, visit",0.1207
+9,Caregiving Responsibilities and Power of Attorney,973,"mother, father, job, poa, medical, situation, need, care, work, needs",0.1271
+10,Recreational Activities and Memories,700,"used, watch, loved, christmas, watching, read, ones, play, little, music",0.1156
+11,Medical Diagnosis and Assessment,1571,"doctor, diagnosis, doctors, appointment, neurologist, diagnosed, driving, test, issues, signs",0.1823
+12,Emotional Burden and Sadness,3220,"time, hard, feeling, love, life, feels, sad, person, felt, disease",0.1342
+13,Family Caregiving and Medicaid,1292,"grandma, care, help, home, house, aunt, dog, grandpa, live, medicaid",0.1152
+14,Advice and Support Seeking,977,"advice, help, looking, need, thanks, new, suggestions, appreciated, support, activities",0.0962
+15,Dementia Progression and Stages,365,"stage, early, late, stages, look, mid, looks, quite, bit, cat",0.1075
+16,Dementia Research and Treatment,1225,"alzheimers, disease, brain, patients, cognitive, information, patient, experience, research, treatment",0.109
+17,"Hospitalisation, Hospice and Sleep",2794,"hospital, days, night, sleep, hospice, bed, day, week, weeks, hours",0.176
+18,Daily Care and Behavioural Challenges,2721,"dad, gets, day, mum, wants, help, angry, thinks, try, bad",0.1106
+19,Nutrition and Hydration,1259,"food, eat, eating, day, water, dinner, drink, lunch, weight, drinking",0.2144
+20,Communication and Phone Use,713,"use, phone, using, answer, questions, ask, set, simple, able, work",0.1292
+21,Household and Family Situations,1912,"house, husband, wife, called, door, daughter, went, son, mil, car",0.1496
+22,Personality Changes and Spousal Relationships,281,"change, hearing, partner, changes, baby, routine, personality, simply, spouse, loss",0.0931
+23,Mental Health and Abuse Concerns,145,"health, adult, self, mental, looked, services, poor, contact, abusive, abuse",0.1431
+24,Caregiver Experiences and Peer Support,1396,"people, thank, caregiver, loved, caregivers, share, experience, post, ones, experiences",0.1208

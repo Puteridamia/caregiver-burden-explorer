@@ -1,0 +1,26 @@
+Topic,Count,Name,Top_Words,NPMI
+12,6152,12_care_home_memory_facility,"care, home, memory, facility, living, mom, help, time, assisted, needs",0.1594
+8,5030,8_mom_house_asked_home,"mom, house, asked, home, time, car, went, called, husband, mother",0.1328
+3,4817,3_dad_mom_time_day,"dad, mom, time, day, help, gets, bad, angry, anymore, hard",0.1138
+11,4035,11_help_family_years_advice,"help, family, years, advice, mother, diagnosed, early, diagnosis, issues, father",0.1166
+1,3509,1_day_time_mum_memory,"day, time, mum, memory, remember, years, times, stage, days, started",0.1004
+19,2741,19_hospital_hospice_days_home,"hospital, hospice, days, home, weeks, week, bed, dad, mom, pain",0.1381
+5,2492,5_years_mom_life_time,"years, mom, life, time, care, year, mother, away, father, husband",0.1193
+13,1423,13_people_time_help_person,"people, time, help, person, loved, hearing, read, day, life, reading",0.0967
+4,975,4_night_sleep_door_room,"night, sleep, door, room, dog, house, bed, day, morning, hours",0.18
+15,720,15_bathroom_shower_bed_clothes,"bathroom, shower, bed, clothes, toilet, clean, use, room, floor, incontinence",0.2161
+0,693,0_grandma_grandpa_help_aunt,"grandma, grandpa, help, aunt, getting, house, started, time, uncle, walk",0.1291
+6,630,6_meds_medication_body_mil,"meds, medication, body, mil, hallucinations, lewy, delusions, fil, anxiety, medications",0.138
+14,586,14_use_activities_ideas_looking,"use, activities, ideas, looking, app, suggestions, recommendations, video, games, play",0.1264
+22,517,22_money_poa_pay_attorney,"money, poa, pay, attorney, bank, account, power, bills, financial, card",0.3227
+2,507,2_doctor_appointment_diagnosis_neurologist,"doctor, appointment, diagnosis, neurologist, cognitive, test, doctors, memory, mri, mild",0.2222
+16,449,16_alzheimers_disease_support_patients,"alzheimers, disease, support, patients, group, people, feedback, early, families, project",0.1172
+18,396,18_family_caregivers_loved_caregiver,"family, caregivers, loved, caregiver, ones, share, research, member, experiences, thank",0.1284
+7,323,7_grandmother_grandfather_passed_family,"grandmother, grandfather, passed, family, love, away, loved, hard, happy, great",0.1121
+17,259,17_food_eat_water_drink,"food, eat, water, drink, eating, drinking, fridge, meals, teeth, coffee",0.2282
+24,204,24_wish_miss_today_love,"wish, miss, today, love, hope, journey, peace, disease, grief, eyes",0.1323
+20,145,20_blood_brain_pressure_high,"blood, brain, pressure, high, low, treatment, risk, stroke, drug, drugs",0.1785
+23,94,23_phone_calls_number_calling,"phone, calls, number, calling, cell, adhd, email, numbers, facebook, contact",0.1806
+9,30,9_cat_cats_nan_photos,"cat, cats, nan, photos, birthday, photo, animals, camera, pulling, wishing",-0.0005
+10,28,10_caregiving_music_public_wifes,"caregiving, music, public, wifes, women, que, wine, elses, song, individual",-0.233
+21,27,21_white_scan_ocd_matter,"white, scan, ocd, matter, atrophy, funeral, pace, numb, mourning, electric",-0.206

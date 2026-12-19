@@ -1,0 +1,4 @@
+Model,Num_Topics,Coherence_Cv,Coherence_NPMI,Topic_Diversity
+Baseline LDA,25,0.4973,0.118,0.804
+Tuned LDA,25,0.4914,0.1394,0.872
+Tuned BERTopic,26,0.5232,0.1491,0.5769

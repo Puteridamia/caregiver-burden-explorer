@@ -1,0 +1,3 @@
+Model,Num_Topics,Outlier_Ratio_%,NPMI_coherence,Topic_diversity
+"LDA baseline (Bag-of-Words, K=25)",25,0.0,0.118,0.804
+BERTopic tuned + outlier reduction (final),26,0.0,0.1491,0.5769

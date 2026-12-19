@@ -1,0 +1,13 @@
+check,status,detail
+Expected columns,PASS,"id, date, month, subreddit, text, n_words"
+No missing values,PASS,0 missing cells
+No empty texts,PASS,0 empty
+id unique,PASS,0 duplicate ids
+No duplicate texts,PASS,0 duplicate texts
+All posts 2019+,PASS,2022-01-01 to 2026-11-27
+Every year since 2019 covered,WARN,"missing: [2019, 2020, 2021]"
+Last month complete,WARN,last post 2026-11-27
+n_words matches text,PASS,recounted after masking
+All posts >= 20 words,PASS,min = 20
+author column removed,PASS,
+No PII patterns left,PASS,"{'email': 0, 'phone': 0, 'url': 0, 'u_user': 0, 'handle': 0}"

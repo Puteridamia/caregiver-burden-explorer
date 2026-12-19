@@ -1,0 +1,3 @@
+Stage,Outlier_Ratio_%,Silhouette_Score
+Before reduce_outliers,50.5,0.4637
+After reduce_outliers,0.0,0.1442
