@@ -1,0 +1,21 @@
+item_no,topic_id,agent_label,manual_label,match
+1,16,Covered,Covered,True
+2,23,Not applicable,Not applicable,True
+3,9,Not Covered,Covered,False
+4,12,Covered,Covered,True
+5,18,Partly Covered,Covered,False
+6,2,Partly Covered,Partly Covered,True
+7,20,Not Covered,Not Covered,True
+8,18,Covered,Covered,True
+9,25,Not applicable,Not Covered,False
+10,1,Not Covered,Not applicable,False
+11,4,Not Covered,Partly Covered,False
+12,11,Covered,Covered,True
+13,8,Partly Covered,Partly Covered,True
+14,16,Not applicable,Not Covered,False
+15,5,Covered,Covered,True
+16,24,Not Covered,Not Covered,True
+17,25,Partly Covered,Not Covered,False
+18,3,Not Covered,Not applicable,False
+19,21,Not Covered,Covered,False
+20,16,Partly Covered,Covered,False

@@ -1,5 +1,5 @@
-n_neighbors,n_components,min_topic_size,num_topics,outlier_ratio_%
-15,5,50,66,58.1
-15,5,100,25,39.72
-30,5,100,27,54.63
-30,10,150,20,48.15
+n_neighbors,n_components,min_topic_size,num_topics,outlier_pct
+15,5,100,28,48.12
+30,5,100,26,51.68
+15,10,100,29,48.33
+30,5,150,2,3.31

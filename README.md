@@ -40,10 +40,12 @@ Reddit posts (Arctic Shift)
 | `02b_eda_summary.ipynb` | Data checks and summary statistics |
 | `03a_lda_tuning.ipynb` | LDA tuning (18 models) and comparison with BERTopic |
 | `03b_bertopic_tuning_labeling.ipynb` | BERTopic tuning, outlier reduction, labels, silhouette and outlier ratio |
+| `03c_bertopic_baseline_tuning.ipynb` | Default BERTopic baseline and the tuning grid behind the final settings |
 | `04_lda_baseline.ipynb` | LDA baseline (K=25, Bag-of-Words) and topic overlap with BERTopic |
 | `05_model_evaluation.ipynb` | C_v, NPMI and topic diversity for baseline LDA, tuned LDA and BERTopic |
 | `06_verified_kb_faiss.ipynb` | Knowledge base: text extraction, OCR, cleaning, chunking, FAISS index |
-| `07_topic_validation_agent.ipynb` | Validation agent: checks caregiver issues from each theme against the knowledge base |
+| `07_topic_validation_agent.ipynb` | Validation agent: checks 100 posts per theme against the knowledge base (posts with no caregiving issue marked Not applicable) |
+| `08_validation_benchmark.ipynb` | Checks the agent against a manual label for 20 posts |
 
 ## Key results
 
@@ -58,6 +60,7 @@ Reddit posts (Arctic Shift)
 - The largest theme is caring for a father (7,633 posts).
 - LDA and BERTopic group posts differently (NMI 0.201).
 - Coverage of each theme by the knowledge base: `results/topic_coverage_scores.csv`.
+- The validation agent agreed with a manual check on 50% of 20 posts (Cohen's kappa 0.32), so its coverage figures are rough estimates (`results/validation_benchmark_metrics.csv`).
 
 Source files: `results/evaluation_metrics.csv` (notebook 05) and `results/bertopic_silhouette_eval.csv` (notebook 03b).
 
@@ -96,4 +99,4 @@ All other tabs work without them.
 | Puteri | Dataset collection, data cleaning, verified knowledge base and FAISS index, RAG chatbot, core Streamlit dashboard |
 | Syaf | BERTopic baseline, tuning and labelling, silhouette and outlier evaluation, validation agent |
 | Nurin | De-identification, LDA tuning, BERTopic vs LDA tab, post summaries, Post Fact-Check tab |
-| Najmi | EDA check, LDA baseline, C_v and diversity evaluation (05), demo video |
+| Najmi | EDA check, LDA baseline, C_v and diversity evaluation (05), validation agent benchmark, demo video |

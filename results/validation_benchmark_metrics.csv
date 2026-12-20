@@ -1,0 +1,15 @@
+Metric,Value,Note
+Items_Checked,20.0,"stratified sample: 5 Covered, 5 Partly, 7 Not Covered, 3 Not applicable"
+Accuracy,0.5,share of items where agent = manual label
+Cohen_Kappa,0.3243,fair agreement (Landis & Koch)
+Macro_F1,0.4702,average F1 over labels present in the manual check
+Binary_Accuracy,0.7333,addressed (Covered/Partly) vs Not Covered
+Weighted_Accuracy_Estimate,0.3074,label accuracy weighted by share in all posts
+Precision_Covered,1.0,agent said Covered: share correct
+Recall_Covered,0.556,manual Covered: share found by agent
+Precision_Partly_Covered,0.4,agent said Partly Covered: share correct
+Recall_Partly_Covered,0.667,manual Partly Covered: share found by agent
+Precision_Not_Covered,0.286,agent said Not Covered: share correct
+Recall_Not_Covered,0.4,manual Not Covered: share found by agent
+Precision_Not_applicable,0.333,agent said Not applicable: share correct
+Recall_Not_applicable,0.333,manual Not applicable: share found by agent

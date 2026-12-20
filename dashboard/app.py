@@ -1,7 +1,9 @@
 import html
 import re
+from pathlib import Path
 
 import pandas as pd
+import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 from google import genai
@@ -39,6 +41,15 @@ def load_data():
 
 themes, docs = load_data()
 
+
+@st.cache_data
+def load_metrics():
+    # Output of 05_model_evaluation.ipynb (C_v, NPMI and topic diversity of all three models)
+    return pd.read_csv("data/evaluation_metrics.csv")
+
+metrics = load_metrics()
+model_cv = dict(zip(metrics["Model"], metrics["Coherence_Cv"]))
+
 # ---------- 4. Header (hero) ----------
 n_posts = len(docs)
 start, end = docs["month"].min(), docs["month"].max()
@@ -52,7 +63,7 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-# ---------- 5. KPI cards ----------
+# ---------- 5. Kad KPI ----------
 st.markdown("""
 <style>
 .kpi { background: white; border: 1px solid #EDE6DC; border-radius: 16px;
@@ -63,13 +74,13 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-n_in_theme = int((docs["Topic"] != -1).sum())
 top = themes.sort_values("Count", ascending=False).iloc[0]
 
 kpis = [
     ("Posts analysed", f"{n_posts:,}", f"{start:%b %Y} to {end:%b %Y}"),
     ("Themes found", f"{len(themes)}", "discovered by BERTopic"),
-    ("Topic coherence (C_v)", "0.523", "LDA baseline: 0.497"),
+    ("Topic coherence (C_v)", f"{model_cv['Tuned BERTopic']:.3f}",
+     f"LDA baseline: {model_cv['Baseline LDA']:.3f}"),
     ("Biggest theme", top["Label"], f"{int(top['Count']):,} posts"),
 ]
 
@@ -79,7 +90,7 @@ for col, (label, value, note) in zip(st.columns(4), kpis):
                  f'<div class="value" style="font-size:{size}">{value}</div>'
                  f'<div class="note">{note}</div></div>', unsafe_allow_html=True)
 
-    # ---------- 6. Chart settings ----------
+# ---------- 6. Chart settings ----------
 BURDEN_COLOURS = {
     "Emotional": "#257DE0",
     "Physical": "#F47230",
@@ -88,12 +99,12 @@ BURDEN_COLOURS = {
     "Other": "#9C9C9C",
 }
 INK, MUTED, GRID = "#1E2A32", "#6B7680", "#E8E2D9"
-CHART_CONFIG = {"displayModeBar": False}   # hide the Plotly toolbar
+CHART_CONFIG = {"displayModeBar": False}   # sembunyikan toolbar Plotly
 
 themes["Burden"] = themes["Burden"].fillna("Other")
 
 def style(fig, height=420):
-    """Apply one style to all charts."""
+    """Beri semua carta rupa yang sama."""
     fig.update_layout(
         height=height, margin=dict(l=8, r=8, t=8, b=8),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
@@ -165,7 +176,7 @@ with tab1:
                      f'<div class="value" style="font-size:1.5rem">{count / share.sum():.0%}</div>'
                      f'<div class="note">{int(count):,} posts</div></div>', unsafe_allow_html=True)
 
-        # ---------- 9. Explore a theme tab ----------
+# ---------- 9. Explore a theme tab ----------
 @st.cache_data
 def load_words():
     return pd.read_csv("data/topic_words.csv")
@@ -196,24 +207,22 @@ with tab2:
         fig.update_xaxes(title="c-TF-IDF weight")
         st.plotly_chart(style(fig, 380), width="stretch", config=CHART_CONFIG)
 
-        with b:
-             st.markdown("**Share of each month's posts** (3-month average)")
-             monthly = (docs[docs["Topic"] == choice].groupby("month").size()
+    with b:
+        st.markdown("**Share of each month's posts** (3-month average)")
+        monthly = (docs[docs["Topic"] == choice].groupby("month").size()
                    / docs.groupby("month").size()).fillna(0).mul(100).reset_index(name="pct")
-             monthly["pct"] = monthly["pct"].rolling(3, min_periods=1).mean()
-             fig = go.Figure(go.Scatter(x=monthly["month"], y=monthly["pct"], mode="lines",
+        monthly["pct"] = monthly["pct"].rolling(3, min_periods=1).mean()
+        fig = go.Figure(go.Scatter(x=monthly["month"], y=monthly["pct"], mode="lines",
                                    line=dict(color=colour, width=2.5, shape="spline"),
                                    fill="tozeroy", fillcolor=colour + "22",
                                    hovertemplate="%{x|%b %Y}: %{y:.1f}% of posts<extra></extra>"))
-             fig.update_yaxes(title="% of posts", rangemode="tozero")
-             fig.update_xaxes(showgrid=False)
-             st.plotly_chart(style(fig, 380), width="stretch", config=CHART_CONFIG)
-    
-         # Topic Correctness / Knowledge Base Coverage
-    from pathlib import Path
+        fig.update_yaxes(title="% of posts", rangemode="tozero")
+        fig.update_xaxes(showgrid=False)
+        st.plotly_chart(style(fig, 380), width="stretch", config=CHART_CONFIG)
 
+    # Topic Coverage / Knowledge Base Coverage
     st.divider()
-    st.subheader("Topic Correctness (Knowledge Base Coverage)")
+    st.subheader("Knowledge Base Coverage")
 
     st.caption(
         "Measures how well caregiver issues within the selected "
@@ -241,47 +250,59 @@ with tab2:
             covered = int(coverage_row["Covered"])
             partly_covered = int(coverage_row["Partly_Covered"])
             not_covered = int(coverage_row["Not_Covered"])
+            not_applicable = int(coverage_row["Not_Applicable"])
 
-            c1, c2, c3 = st.columns(3)
+            evaluated = covered + partly_covered + not_covered
+            total_sampled = evaluated + not_applicable
+
+            c1, c2, c3, c4 = st.columns(4)
 
             c1.metric(
                 "Topic Coverage",
-                f"{coverage_pct:.2f}%"
+                f"{coverage_pct:.2f}%" if evaluated > 0 else "N/A"
             )
 
             c2.metric(
                 "Coverage Gap",
-                f"{coverage_gap:.2f}%"
+                f"{coverage_gap:.2f}%" if evaluated > 0 else "N/A"
             )
 
             c3.metric(
-                "Evaluated Sample Posts",
+                "Total Sampled Posts",
+                total_sampled
+            )
+
+            c4.metric(
+                "Evaluated Posts",
                 evaluated
             )
 
-            st.progress(coverage_pct / 100)
+            if evaluated > 0:
+                st.progress(coverage_pct / 100)
 
             st.markdown("**Validation Breakdown**")
 
-            v1, v2, v3 = st.columns(3)
+            v1, v2, v3, v4 = st.columns(4)
 
             v1.metric("Covered", covered)
             v2.metric("Partly Covered", partly_covered)
             v3.metric("Not Covered", not_covered)
+            v4.metric("Not Applicable", not_applicable)
 
             validation_fig = go.Figure()
 
             for status, count, color in [
                 ("Covered", covered, "#0D9488"),
                 ("Partly Covered", partly_covered, "#E5A43A"),
-                ("Not Covered", not_covered, "#CB6262")
+                ("Not Covered", not_covered, "#CB6262"),
+                ("Not Applicable", not_applicable, "#A3A3A3")
             ]:
 
                 validation_fig.add_trace(
                     go.Bar(
                         name=status,
                         x=[count],
-                        y=["Evaluated Posts"],
+                        y=["Sampled Posts"],
                         orientation="h",
                         marker_color=color,
                         text=[count if count > 0 else ""],
@@ -302,9 +323,9 @@ with tab2:
             )
 
             validation_fig.update_xaxes(
-                title="Number of Evaluated Posts",
-                range=[0, evaluated],
-                dtick=max(1, evaluated // 5)
+                title="Number of Sampled Posts",
+                range=[0, total_sampled],
+                dtick=max(1, total_sampled // 5)
             )
 
             validation_fig.update_yaxes(
@@ -322,37 +343,54 @@ with tab2:
 
                 st.markdown(
                     """
-                    Each evaluated sample post receives one score:
+                    Each applicable sample post receives one score:
 
                     - **Covered:** 1.0
                     - **Partly Covered:** 0.5
                     - **Not Covered:** 0.0
+                    - **Not Applicable:** Excluded from calculation
                     """
                 )
 
                 st.latex(
                     r"Coverage = "
                     r"\frac{Covered + (0.5 \times PartlyCovered)}"
-                    r"{EvaluatedItems} \times 100"
+                    r"{TotalSampled - NotApplicable} \times 100"
                 )
 
                 st.write(
-                    f"({covered} + 0.5 × {partly_covered}) "
-                    f"÷ {evaluated} × 100 "
-                    f"= {coverage_pct:.2f}%"
+                    f"Evaluated Posts = {total_sampled} - "
+                    f"{not_applicable} = {evaluated}"
                 )
 
-                st.write(
-                    f"Coverage Gap = 100% - {coverage_pct:.2f}% "
-                    f"= {coverage_gap:.2f}%"
-                )
+                if evaluated > 0:
+
+                    st.write(
+                        f"({covered} + 0.5 × {partly_covered}) "
+                        f"÷ {evaluated} × 100 "
+                        f"= {coverage_pct:.2f}%"
+                    )
+
+                    st.write(
+                        f"Coverage Gap = 100% - {coverage_pct:.2f}% "
+                        f"= {coverage_gap:.2f}%"
+                    )
+
+                else:
+                    st.info(
+                        "Coverage cannot be calculated because "
+                        "there are no applicable posts."
+                    )
 
             st.info(
-                f"This coverage score is based on {evaluated} "
-                "evaluated sample posts from the selected theme. "
-                "It measures knowledge base coverage, not factual "
-                "accuracy or the correctness of all Reddit posts. "
-                "Not Covered does not necessarily mean incorrect."
+                f"Out of {total_sampled} sampled posts, "
+                f"{evaluated} were evaluated and "
+                f"{not_applicable} were excluded as Not Applicable. "
+                "This score measures knowledge base coverage, "
+                "not factual accuracy. Not Covered means that "
+                "the validation agent did not find sufficient "
+                "supporting evidence in the knowledge base. "
+                "It does not necessarily mean the post is incorrect."
             )
 
         else:
@@ -365,7 +403,7 @@ with tab2:
             "Topic coverage data is not available."
         )
 
-    # De-identified post viewer
+    # De-identified Post Viewer           
     st.divider()
     st.subheader("Representative caregiver posts")
 
@@ -373,8 +411,6 @@ with tab2:
         "Short, privacy-preserving summaries of caregiver "
         "discussions related to the selected theme."
     )
-
-    from pathlib import Path
 
     summary_path = Path("data/post_summaries.csv")
 
@@ -402,7 +438,8 @@ with tab2:
         "Summaries are paraphrased to protect caregiver privacy. "
         "Original post identifiers and personal details are not displayed."
     )
-        # ---------- 10. Caregiving journey tab ----------
+
+# ---------- 10. Caregiving journey tab ----------
 st.markdown("""
 <style>
 .jrow { display: flex; gap: 1rem; position: relative; padding-bottom: 1.1rem; }
@@ -552,11 +589,9 @@ with tab6:
 
     st.caption("For information only, not medical advice. Speak to a doctor about medical decisions.")
 
-# ---------- 14. BERTopic vs LDA tab ----------
+# ---------- Tab 7: BERTopic vs LDA ----------
 
 with tab7:
-    import plotly.express as px
-
     st.header("BERTopic vs LDA Comparison")
 
     st.caption(
@@ -564,10 +599,11 @@ with tab7:
         "for dementia caregiver discussions."
     )
 
-    # Load evaluation results
-    comparison = pd.read_csv(
-        "data/lda_vs_bertopic_tuned.csv"
-    )
+    # Load evaluation results (05_model_evaluation.ipynb)
+    comparison = metrics.rename(columns={
+        "Coherence_Cv": "Cv_Coherence",
+        "Coherence_NPMI": "NPMI_Coherence",
+    })[["Model", "Num_Topics", "Cv_Coherence", "NPMI_Coherence", "Topic_Diversity"]]
 
     lda_topics = pd.read_csv(
         "data/lda_topics_tuned.csv"
@@ -583,6 +619,10 @@ with tab7:
 
     lda_result = comparison.loc[
         comparison["Model"] == "Tuned LDA"
+    ].iloc[0]
+
+    baseline_lda = comparison.loc[
+        comparison["Model"] == "Baseline LDA"
     ].iloc[0]
 
     # Summary cards
@@ -603,9 +643,6 @@ with tab7:
         len(tuning_grid)
     )
 
-    st.divider()
-
-
     # Document Coverage
     st.divider()
     st.subheader("Document Coverage")
@@ -617,11 +654,11 @@ with tab7:
 
     # Load document-level assignments
     coverage_lda = pd.read_csv(
-        "data/lda_doc_topics_tuned.csv"
+        "data/lda_doc_topics_tuned.csv", dtype={"id": str}
     )
 
     coverage_bert = pd.read_csv(
-        "data/doc_topics.csv"
+        "data/doc_topics.csv", dtype={"id": str}
     )
 
     # Calculate document counts
@@ -683,7 +720,7 @@ with tab7:
 
     st.metric(
         "Topic Overlap Document Coverage",
-        f"{coverage_percentage:.4f}%"
+        f"{coverage_percentage:.2f}%"
     )
 
     st.progress(
@@ -691,24 +728,24 @@ with tab7:
     )
 
     st.info(
-        f"{lda_unassigned} documents were marked as "
-        "unassigned in the LDA pipeline and excluded "
-        "from the topic overlap analysis. "
+        f"{lda_unassigned} documents had no usable words after LDA "
+        "pre-processing, so LDA could not assign them a topic. They are "
+        "excluded from the topic overlap analysis only. "
         f"The overlap analysis includes "
         f"{matched_documents:,} matched documents, "
-        f"representing {coverage_percentage:.4f}% "
-        "of the original dataset. "
-        "All original documents remain in the "
-        "document-level dataset."
+        f"representing {coverage_percentage:.2f}% "
+        "of the original dataset."
     )
 
-
     # Section 1: Model performance
+    st.divider()
     st.subheader("Model Performance Comparison")
 
     st.caption(
         "Comparison of baseline LDA, tuned LDA "
-        "and tuned BERTopic."
+        "and tuned BERTopic, from 05_model_evaluation. "
+        "All three models are scored on their top 10 words per topic, "
+        "over the same 36,782 posts."
     )
 
     st.dataframe(
@@ -718,6 +755,10 @@ with tab7:
         column_config={
             "Model": "Model",
             "Num_Topics": "Number of Topics",
+            "Cv_Coherence": st.column_config.NumberColumn(
+                "C_v Coherence",
+                format="%.4f"
+            ),
             "NPMI_Coherence": st.column_config.NumberColumn(
                 "NPMI Coherence",
                 format="%.4f"
@@ -735,99 +776,94 @@ with tab7:
         "Tuned BERTopic": "#0D9488"
     }
 
-    left, right = st.columns(2)
-
-    # NPMI coherence chart
-    with left:
-        fig_coherence = px.bar(
+    def metric_bar(column, title, y_max):
+        """Bar chart of one evaluation metric for the three models."""
+        fig_metric = px.bar(
             comparison,
             x="Model",
-            y="NPMI_Coherence",
+            y=column,
             color="Model",
             color_discrete_map=model_colours,
-            text="NPMI_Coherence",
-            title="NPMI Coherence"
+            text=column,
+            title=title
         )
-
-        fig_coherence.update_traces(
+        fig_metric.update_traces(
             texttemplate="%{y:.4f}",
-            textposition="outside"
+            textposition="outside",
+            cliponaxis=False
         )
-
-        fig_coherence.update_layout(
+        fig_metric.update_layout(
             showlegend=False,
             xaxis_title=None,
-            yaxis_title="NPMI Coherence",
+            yaxis_title=title,
             height=400
         )
+        fig_metric.update_yaxes(range=[0, y_max])
+        st.plotly_chart(fig_metric, width="stretch", config=CHART_CONFIG)
 
-        fig_coherence.update_yaxes(
-            range=[0, 0.18]
-        )
+    chart_cv, chart_npmi, chart_div = st.columns(3)
 
-        st.plotly_chart(
-            fig_coherence,
-            width="stretch"
-        )
-
+    # C_v coherence chart
+    with chart_cv:
+        metric_bar("Cv_Coherence", "C_v Coherence", 0.65)
         st.caption(
-            "Higher coherence indicates stronger "
-            "semantic association among topic words."
+            "C_v (Gensim, sliding window): how often the top "
+            "words of a topic appear near each other. Higher is better."
+        )
+
+    # NPMI coherence chart
+    with chart_npmi:
+        metric_bar("NPMI_Coherence", "NPMI Coherence",
+                   comparison["NPMI_Coherence"].max() * 1.25)
+        st.caption(
+            "NPMI: how strongly the top words of a topic "
+            "appear in the same posts. Higher is better."
         )
 
     # Topic diversity chart
-    with right:
-        fig_diversity = px.bar(
-            comparison,
-            x="Model",
-            y="Topic_Diversity",
-            color="Model",
-            color_discrete_map=model_colours,
-            text="Topic_Diversity",
-            title="Topic Diversity"
-        )
-
-        fig_diversity.update_traces(
-            texttemplate="%{y:.4f}",
-            textposition="outside"
-        )
-
-        fig_diversity.update_layout(
-            showlegend=False,
-            xaxis_title=None,
-            yaxis_title="Topic Diversity",
-            height=400
-        )
-
-        fig_diversity.update_yaxes(
-            range=[0, 1]
-        )
-
-        st.plotly_chart(
-            fig_diversity,
-            width="stretch"
-        )
-
+    with chart_div:
+        metric_bar("Topic_Diversity", "Topic Diversity", 1)
         st.caption(
-            "Higher diversity indicates less repetition "
-            "of keywords across topics."
+            "Share of unique words among all topics' top words. "
+            "Higher means less repetition across topics."
         )
 
     # Performance interpretation
+    def change(metric):
+        """Percentage change of tuned LDA relative to baseline LDA."""
+        return (lda_result[metric] - baseline_lda[metric]) / baseline_lda[metric] * 100
+
+    best_cv = comparison.loc[comparison["Cv_Coherence"].idxmax()]
+    best_npmi = comparison.loc[comparison["NPMI_Coherence"].idxmax()]
+    best_div = comparison.loc[comparison["Topic_Diversity"].idxmax()]
+    lowest_div = comparison.loc[comparison["Topic_Diversity"].idxmin()]
+
     st.markdown("#### Key Findings")
 
+    if best_cv["Model"] == best_npmi["Model"]:
+        coherence_line = (
+            f"- **{best_cv['Model']}** has the highest coherence on both measures: "
+            f"C_v {best_cv['Cv_Coherence']:.4f} and NPMI {best_npmi['NPMI_Coherence']:.4f}.\n"
+        )
+    else:
+        coherence_line = (
+            f"- **{best_cv['Model']}** has the highest C_v coherence "
+            f"({best_cv['Cv_Coherence']:.4f}) and **{best_npmi['Model']}** "
+            f"the highest NPMI coherence ({best_npmi['NPMI_Coherence']:.4f}).\n"
+        )
+
     st.markdown(
-        """
-        - Tuned BERTopic achieves the highest NPMI
-          coherence score (0.1491).
-        - Tuned LDA achieves the highest topic
-          diversity score (0.8720).
-        - LDA tuning improves both coherence and
-          diversity compared with baseline LDA.
-        - Both models demonstrate different strengths
-          in identifying dementia caregiver themes.
-        """
+        coherence_line +
+        f"- **{best_div['Model']}** has the highest topic diversity "
+        f"({best_div['Topic_Diversity']:.4f}); **{lowest_div['Model']}** has the "
+        f"lowest ({lowest_div['Topic_Diversity']:.4f}), so its topics share more "
+        "common words such as *mom*, *dad* and *dementia*.\n"
+        f"- Tuning LDA raised NPMI by {change('NPMI_Coherence'):+.1f}% and diversity "
+        f"by {change('Topic_Diversity'):+.1f}%, but C_v changed by "
+        f"{change('Cv_Coherence'):+.1f}%.\n"
+        "- BERTopic gives the most coherent topics; LDA gives more distinct topics."
     )
+
 
     # Section 2: LDA Topic Explorer
     st.divider()
@@ -896,8 +932,6 @@ with tab7:
         if word.strip()
     ]
 
-    from html import escape
-
     keyword_html = " ".join(
         f'<span style="'
         f'display:inline-block;'
@@ -907,7 +941,7 @@ with tab7:
         f'border-radius:15px;'
         f'margin:4px;'
         f'font-size:14px;">'
-        f'{escape(word)}</span>'
+        f'{html.escape(word)}</span>'
         for word in lda_keywords
     )
 
@@ -966,11 +1000,12 @@ with tab7:
 
     st.plotly_chart(
         fig_lda_distribution,
-        width="stretch"
+        width="stretch",
+        config=CHART_CONFIG
     )
 
     # Complete LDA topic information
-    with st.expander("View All 25 LDA Topics"):
+    with st.expander(f"View All {len(lda_topics)} LDA Topics"):
 
         st.dataframe(
             lda_order,
@@ -1061,8 +1096,6 @@ with tab7:
         for lda_name in lda_overlap_labels
     ]
 
-    import plotly.graph_objects as go
-
     # Interactive heatmap
     fig_overlap = go.Figure(
         data=go.Heatmap(
@@ -1115,7 +1148,8 @@ with tab7:
 
     st.plotly_chart(
         fig_overlap,
-        width="stretch"
+        width="stretch",
+        config=CHART_CONFIG
     )
 
     st.caption(
@@ -1197,7 +1231,8 @@ with tab7:
 
     st.plotly_chart(
         fig_top_overlap,
-        width="stretch"
+        width="stretch",
+        config=CHART_CONFIG
     )
 
     with st.expander("View Full Topic Overlap Table"):
@@ -1415,7 +1450,7 @@ with tab7:
             cliponaxis=False
         )
 
-        fig_tuning.update_layout(
+    fig_tuning.update_layout(
         height=max(400, len(filtered_tuning) * 38 + 130),
         xaxis_title=selected_metric,
         yaxis_title=None,
@@ -1446,7 +1481,8 @@ with tab7:
 
     st.plotly_chart(
         fig_tuning,
-        width="stretch"
+        width="stretch",
+        config=CHART_CONFIG
     )
 
     st.caption(
@@ -1550,55 +1586,40 @@ with tab7:
         )
 
     # Tuning improvement
-    st.markdown("#### Improvement After LDA Tuning")
+    st.markdown("#### Effect of LDA Tuning")
 
-    baseline_lda = comparison.loc[
-        comparison["Model"] == "Baseline LDA"
-    ].iloc[0]
-
-    coherence_improvement = (
-        (
-            lda_result["NPMI_Coherence"]
-            - baseline_lda["NPMI_Coherence"]
-        )
-        / baseline_lda["NPMI_Coherence"]
-        * 100
-    )
-
-    diversity_improvement = (
-        (
-            lda_result["Topic_Diversity"]
-            - baseline_lda["Topic_Diversity"]
-        )
-        / baseline_lda["Topic_Diversity"]
-        * 100
-    )
-
-    improve1, improve2 = st.columns(2)
+    improve1, improve2, improve3 = st.columns(3)
 
     improve1.metric(
-        "Tuned NPMI Coherence",
-        f"{lda_result['NPMI_Coherence']:.4f}",
-        delta=f"{coherence_improvement:.2f}%"
+        "Tuned C_v Coherence",
+        f"{lda_result['Cv_Coherence']:.4f}",
+        delta=f"{change('Cv_Coherence'):.2f}%"
     )
 
     improve2.metric(
+        "Tuned NPMI Coherence",
+        f"{lda_result['NPMI_Coherence']:.4f}",
+        delta=f"{change('NPMI_Coherence'):.2f}%"
+    )
+
+    improve3.metric(
         "Tuned Topic Diversity",
         f"{lda_result['Topic_Diversity']:.4f}",
-        delta=f"{diversity_improvement:.2f}%"
+        delta=f"{change('Topic_Diversity'):.2f}%"
     )
 
     st.caption(
-        "Percentage improvements are calculated "
+        "Percentage changes are calculated "
         "relative to the baseline LDA model."
     )
 
-    st.success(
-        "Hyperparameter tuning improves both NPMI "
-        "coherence and topic diversity compared "
-        "with the baseline LDA model."
+    st.info(
+        "Hyperparameter tuning (K=25, alpha=0.5, beta=0.01) improves NPMI "
+        "coherence and topic diversity compared with the baseline LDA model, "
+        "while C_v coherence stays about the same (slightly lower)."
     )
-# ---------- 15. Post Fact-Check tab ----------
+
+# ---------- Post Fact-Check ----------
 with tab8:
     st.header("Post Fact-Check")
 
@@ -1606,8 +1627,6 @@ with tab8:
         "Explore how sampled dementia caregiver issues "
         "are addressed by verified reference sources."
     )
-
-    from pathlib import Path
 
     fact_coverage_path = Path("data/topic_coverage_scores.csv")
 
@@ -1637,54 +1656,104 @@ with tab8:
 
         fact_pct = float(fact_row["Coverage_Pct"])
         fact_gap = 100 - fact_pct
-        fact_evaluated = int(fact_row["Evaluated_Items"])
+
+        fact_covered = int(fact_row["Covered"])
+        fact_partly = int(fact_row["Partly_Covered"])
+        fact_not_covered = int(fact_row["Not_Covered"])
+        fact_not_applicable = int(fact_row["Not_Applicable"])
+
+        fact_evaluated = (
+            fact_covered + fact_partly + fact_not_covered
+        )
+
+        fact_total_sampled = (
+            fact_evaluated + fact_not_applicable
+        )
 
         st.subheader(fact_labels[fact_choice])
 
-        fc1, fc2, fc3 = st.columns(3)
+        fc1, fc2, fc3, fc4 = st.columns(4)
 
         fc1.metric(
-            "Evaluated Sample Posts",
-            fact_evaluated
+            "Total Sampled Posts",
+            fact_total_sampled
         )
 
         fc2.metric(
-            "Topic Coverage",
-            f"{fact_pct:.2f}%"
+            "Evaluated Posts",
+            fact_evaluated
         )
 
         fc3.metric(
-            "Coverage Gap",
-            f"{fact_gap:.2f}%"
+            "Topic Coverage",
+            f"{fact_pct:.2f}%" if fact_evaluated > 0 else "N/A"
         )
 
-        st.progress(fact_pct / 100)
+        fc4.metric(
+            "Coverage Gap",
+            f"{fact_gap:.2f}%" if fact_evaluated > 0 else "N/A"
+        )
+
+        if fact_evaluated > 0:
+            st.progress(fact_pct / 100)
 
         st.markdown("**Validation Breakdown**")
 
-        fc4, fc5, fc6 = st.columns(3)
+        fc5, fc6, fc7, fc8 = st.columns(4)
 
-        fc4.metric(
-            "Covered",
-            int(fact_row["Covered"])
-        )
+        fc5.metric("Covered", fact_covered)
 
-        fc5.metric(
-            "Partly Covered",
-            int(fact_row["Partly_Covered"])
-        )
+        fc6.metric("Partly Covered", fact_partly)
 
-        fc6.metric(
-            "Not Covered",
-            int(fact_row["Not_Covered"])
-        )
+        fc7.metric("Not Covered", fact_not_covered)
+
+        fc8.metric("Not Applicable", fact_not_applicable)
 
         st.info(
-            f"The coverage score is based on {int(fact_row['Covered']) + int(fact_row['Partly_Covered']) + int(fact_row['Not_Covered'])} evaluated "
-            "sample posts per theme. It measures how well "
-            "caregiver issues are addressed by the reference "
-            "knowledge base, rather than factual accuracy."
+            f"Out of {fact_total_sampled} sampled posts, "
+            f"{fact_evaluated} were evaluated and "
+            f"{fact_not_applicable} were excluded as Not Applicable. "
+            "The coverage score measures how well caregiver "
+            "issues are addressed by the reference knowledge "
+            "base, rather than factual accuracy."
         )
+
+        # How far the Validation Agent's labels can be trusted (validation_benchmark notebook)
+        benchmark_path = Path("data/validation_benchmark/evaluation_metrics.csv")  # 05 metrics live in data/evaluation_metrics.csv
+
+        if benchmark_path.exists():
+
+            st.divider()
+            st.subheader("How reliable is the Validation Agent?")
+
+            bench_metrics = (
+                pd.read_csv(benchmark_path)
+                .set_index("Metric")["Value"]
+            )
+
+            b1, b2, b3 = st.columns(3)
+
+            b1.metric(
+                "Agreement with manual check",
+                f"{bench_metrics['Accuracy']:.0%}"
+            )
+
+            b2.metric(
+                "Cohen's kappa",
+                f"{bench_metrics['Cohen_Kappa']:.2f}"
+            )
+
+            b3.metric(
+                "Addressed vs not addressed",
+                f"{bench_metrics['Binary_Accuracy']:.0%}"
+            )
+
+            st.caption(
+                f"{int(bench_metrics['Items_Checked'])} posts (stratified across all four labels) "
+                "were labelled by hand without seeing the agent's labels, then compared with the agent. "
+                "Kappa corrects agreement for chance: above 0.60 is substantial, above 0.80 almost perfect. "
+                "With 20 posts, these numbers are rough estimates."
+            )
 
         st.divider()
 
@@ -1716,8 +1785,11 @@ with tab8:
             else:
 
                 st.caption(
-                    f"{len(selected_validations)} privacy-reviewed "
-                    "sample posts available."
+                    f"{len(selected_validations)} de-identified "
+                    "sample posts available. These examples "
+                    "illustrate individual validation results "
+                    "and are not representative of the overall "
+                    "topic coverage distribution."
                 )
 
                 for i, (_, item) in enumerate(
@@ -1736,8 +1808,14 @@ with tab8:
                         elif status == "Partly Covered":
                             st.warning("Partly Covered")
 
-                        else:
+                        elif status == "Not Covered":
                             st.error("Not Covered")
+
+                        elif str(status).strip().lower() == "not applicable":
+                            st.info("Not Applicable")
+
+                        else:
+                            st.warning("Unknown validation status")
 
                         st.markdown("**Caregiver Issue**")
 
